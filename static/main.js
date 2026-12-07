@@ -1,3 +1,4 @@
+var mcsipText = window.McsipI18n?.t || (value => value);
 // Keep one copy of the detailed research content in the active reading order.
 (() => {
   const intro = document.querySelector('.academic-home .intro-copy');
@@ -30,14 +31,14 @@ if (navToggle && siteNav) {
   const closeNavigation = (restoreFocus = false) => {
     siteNav.classList.remove('open');
     navToggle.setAttribute('aria-expanded', 'false');
-    navToggle.setAttribute('aria-label', '打开导航');
+    navToggle.setAttribute('aria-label', mcsipText("打开导航"));
     if (restoreFocus) navToggle.focus();
   };
 
   navToggle.addEventListener('click', () => {
     const isOpen = siteNav.classList.toggle('open');
     navToggle.setAttribute('aria-expanded', String(isOpen));
-    navToggle.setAttribute('aria-label', isOpen ? '关闭导航' : '打开导航');
+    navToggle.setAttribute('aria-label', isOpen ? mcsipText("关闭导航") : mcsipText("打开导航"));
   });
   siteNav.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => closeNavigation());
@@ -69,7 +70,7 @@ document.querySelectorAll('.recent-publications').forEach((section) => {
     previous.disabled = region.scrollTop <= 2;
     next.disabled = region.scrollTop + region.clientHeight >= region.scrollHeight - 2;
     const rows = allRows.filter((row) => !row.hidden);
-    position.textContent = '共 ' + rows.length + ' 篇';
+    position.textContent = mcsipText("共 ") + rows.length + mcsipText(" 篇");
   };
   const browse = (direction) => {
     const rows = allRows.filter((row) => !row.hidden);
@@ -108,7 +109,7 @@ document.querySelectorAll('.recent-publications').forEach((section) => {
     reviewedDay = today;
     allRows.forEach((row) => { row.hidden = !dates.isWithinLastYear(row.dataset.publishedFrom, today); });
     const count = allRows.filter((row) => !row.hidden).length;
-    region.setAttribute('aria-label', '近一年 ' + count + ' 篇论文');
+    region.setAttribute('aria-label', mcsipText("近一年 ") + count + mcsipText(" 篇论文"));
     const label = section.querySelector('[data-recent-count]');
     if (label) label.textContent = String(count);
     const empty = section.querySelector('[data-recent-empty]');
