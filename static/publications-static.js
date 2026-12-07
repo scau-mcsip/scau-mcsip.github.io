@@ -1,3 +1,4 @@
+var mcsipText = window.McsipI18n?.t || (value => value);
 /* Search the published catalog locally; the website does not require a server. */
 (() => {
   const dataElement = document.getElementById('publication-search-data');
@@ -16,14 +17,14 @@
   const pageSize = 10;
   const pagination = document.createElement('nav');
   pagination.className = 'pagination';
-  pagination.setAttribute('aria-label', '论文分页');
+  pagination.setAttribute('aria-label', mcsipText("论文分页"));
   list.after(pagination);
   const empty = document.createElement('div');
   empty.className = 'search-empty';
   const emptyTitle = document.createElement('h2');
-  emptyTitle.textContent = '没有找到匹配的论文';
+  emptyTitle.textContent = mcsipText("没有找到匹配的论文");
   const emptyCopy = document.createElement('p');
-  emptyCopy.textContent = '试试更短的关键词，或选择其他年份。';
+  emptyCopy.textContent = mcsipText("试试更短的关键词，或选择其他年份。");
   empty.append(emptyTitle, emptyCopy);
   list.append(empty);
   let state;
@@ -98,12 +99,12 @@
     const count = document.createElement('strong');
     count.textContent = matches.length;
     const filtered = state.q || state.year || state.kind || state.topic;
-    status.append(filtered ? '找到 ' : '全部 ', count, ' 篇论文');
+    status.append(filtered ? mcsipText("找到 ") : mcsipText("全部 "), count, document.documentElement.lang === 'en' ? (matches.length === 1 ? ' paper' : ' papers') : mcsipText(" 篇论文"));
     heading.replaceChildren(status);
     if (filtered) {
       const clear = document.createElement('a');
       clear.className = 'text-link';
-      clear.textContent = '清除筛选 ×';
+      clear.textContent = mcsipText("清除筛选 ×");
       clear.href = form.action;
       clear.addEventListener('click', event => {
         if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -115,10 +116,10 @@
     pagination.replaceChildren();
     pagination.style.display = pageCount > 1 ? '' : 'none';
     if (pageCount > 1) {
-      pagination.append(pageLink('← 上一页', state.page - 1, state.page === 1));
+      pagination.append(pageLink(mcsipText("← 上一页"), state.page - 1, state.page === 1));
       const pages = document.createElement('div');
       for (let page = 1; page <= pageCount; page++) pages.append(pageLink(String(page), page, false, state.page === page));
-      pagination.append(pages, pageLink('下一页 →', state.page + 1, state.page === pageCount));
+      pagination.append(pages, pageLink(mcsipText("下一页 →"), state.page + 1, state.page === pageCount));
     }
   }
 
