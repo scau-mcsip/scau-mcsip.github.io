@@ -1,3 +1,4 @@
+var mcsipText = window.McsipI18n?.t || (value => value);
 // Native image links remain usable without JavaScript. Zoom stays inside the viewer.
 (() => {
   const dialog = document.querySelector('.paper-image-dialog');
@@ -43,7 +44,7 @@
     Object.assign(image.style, {left: x + 'px', top: y + 'px'});
     const zoomed = scale > fitScale + .001;
     dialog.classList.toggle('is-image-zoomed', zoomed);
-    sizeButton.textContent = zoomed ? '适应窗口' : '原始尺寸';
+    sizeButton.textContent = zoomed ? mcsipText("适应窗口") : mcsipText("原始尺寸");
     sizeButton.setAttribute('aria-pressed', String(zoomed));
     zoomLabel.textContent = Math.round(scale * 100) + '%';
     if (anchor) {
@@ -71,7 +72,7 @@
   document.querySelectorAll('.work-figure > a, .archive-paper-figure > a, .research-detail-figure > a').forEach(link => {
     link.classList.add('paper-image-link');
     link.setAttribute('aria-haspopup', 'dialog');
-    link.title = '点击放大论文图示';
+    link.title = mcsipText("点击放大论文图示");
     link.addEventListener('click', event => {
       if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       const thumbnail = link.querySelector('img');
